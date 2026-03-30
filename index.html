@@ -14,8 +14,6 @@
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow: hidden; }
-
-  /* TOPBAR */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; height: 42px;
     display: flex; align-items: center; gap: 8px; padding: 0 12px;
@@ -48,8 +46,6 @@
   }
   .action-pill:hover { background: var(--pill-hover); color: var(--text); }
   .tab-label { font-size: 11px; color: var(--muted); padding: 0 8px; white-space: nowrap; }
-
-  /* TABS */
   .tabs {
     position: fixed; top: 42px; left: 0; right: 0; height: 34px;
     display: flex; align-items: center; padding: 0 12px; gap: 2px;
@@ -69,26 +65,17 @@
     justify-content: center; font-size: 16px; transition: all 0.15s; margin-left: 2px;
   }
   .tab-add:hover { color: var(--text); background: var(--pill-hover); }
-
-  /* MAIN */
   main {
     position: fixed; top: 76px; left: 0; right: 0; bottom: 0;
     display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 32px;
-    transition: opacity 0.2s;
+    flex-direction: column; gap: 32px; transition: opacity 0.2s;
   }
   main.hidden { opacity: 0; pointer-events: none; }
-
   .wordmark {
     font-family: 'DM Serif Display', serif; font-size: 72px; font-weight: 400;
     letter-spacing: -2px; color: var(--text); line-height: 1; user-select: none;
   }
-  .wordmark span {
-    display: block; width: 40px; height: 2px; background: var(--text);
-    margin: 8px auto 0; opacity: 0.5;
-  }
-
-  /* SEARCH */
+  .wordmark span { display: block; width: 40px; height: 2px; background: var(--text); margin: 8px auto 0; opacity: 0.5; }
   .search-wrap { width: 480px; position: relative; }
   .search-box {
     width: 100%; height: 48px; background: var(--input-bg); border: 1px solid var(--border);
@@ -97,10 +84,7 @@
   }
   .search-box:focus-within { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.07); }
   .search-box svg { color: var(--muted); flex-shrink: 0; }
-  .search-box input {
-    flex: 1; background: none; border: none; outline: none;
-    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
-  }
+  .search-box input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; }
   .search-box input::placeholder { color: var(--muted); }
   .engine-select {
     background: var(--pill-bg); border: 1px solid var(--border); border-radius: 8px;
@@ -109,139 +93,63 @@
   }
   .engine-select:hover { color: var(--text); }
   .engine-select option { background: #1a1a1a; color: #fff; }
-
-  /* SHORTCUTS */
   .shortcuts { display: flex; gap: 20px; }
   .shortcut { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.15s; }
   .shortcut:hover { transform: translateY(-2px); }
   .shortcut:hover .sc-icon { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); }
-  .sc-icon {
-    width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--border);
-    background: var(--pill-bg); display: flex; align-items: center; justify-content: center; transition: all 0.15s;
-  }
+  .sc-icon { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--border); background: var(--pill-bg); display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
   .sc-icon svg { color: var(--muted); }
   .shortcut span { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
-
-  /* PROXY VIEWER */
-  .proxy-viewer {
-    position: fixed; top: 76px; left: 0; right: 0; bottom: 0;
-    display: none; flex-direction: column; z-index: 50;
-  }
+  .proxy-viewer { position: fixed; top: 76px; left: 0; right: 0; bottom: 0; display: none; flex-direction: column; z-index: 50; }
   .proxy-viewer.open { display: flex; }
   .proxy-viewer iframe { flex: 1; border: none; width: 100%; background: #fff; }
-
-  /* GAMES PANEL */
-  .panel-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
-    z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s;
-  }
+  .panel-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
   .panel-overlay.open { opacity: 1; pointer-events: all; }
-  .games-panel {
-    position: fixed; top: 76px; right: 0; bottom: 0; width: 380px;
-    background: var(--surface); border-left: 1px solid var(--border);
-    z-index: 201; transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
-    display: flex; flex-direction: column; overflow: hidden;
-  }
+  .games-panel { position: fixed; top: 76px; right: 0; bottom: 0; width: 380px; background: var(--surface); border-left: 1px solid var(--border); z-index: 201; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; overflow: hidden; }
   .games-panel.open { transform: translateX(0); }
-  .panel-header {
-    padding: 20px 20px 14px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-  }
+  .panel-header { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
   .panel-header h2 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; }
-  .panel-close {
-    width: 28px; height: 28px; background: var(--pill-bg); border: 1px solid var(--border);
-    border-radius: 8px; color: var(--muted); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.15s;
-  }
+  .panel-close { width: 28px; height: 28px; background: var(--pill-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.15s; }
   .panel-close:hover { color: var(--text); background: var(--pill-hover); }
   .panel-search { padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-  .panel-search input {
-    width: 100%; height: 34px; background: var(--input-bg); border: 1px solid var(--border);
-    border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif;
-    font-size: 12px; padding: 0 12px; outline: none; transition: border-color 0.15s;
-  }
+  .panel-search input { width: 100%; height: 34px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 0 12px; outline: none; transition: border-color 0.15s; }
   .panel-search input::placeholder { color: var(--muted); }
   .panel-search input:focus { border-color: rgba(255,255,255,0.2); }
   .games-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
   .games-list::-webkit-scrollbar { width: 4px; }
   .games-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
-  .game-item {
-    display: flex; align-items: center; gap: 12px; padding: 10px 12px;
-    border-radius: 10px; cursor: pointer; transition: background 0.12s;
-    border: 1px solid transparent;
-  }
+  .game-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: background 0.12s; border: 1px solid transparent; }
   .game-item:hover { background: var(--pill-hover); border-color: var(--border); }
   .game-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
   .game-info { flex: 1; min-width: 0; }
   .game-info h3 { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .game-info p { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .game-play {
-    width: 28px; height: 28px; border-radius: 8px; background: none;
-    border: 1px solid var(--border); color: var(--muted);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.15s; flex-shrink: 0;
-  }
+  .game-play { width: 28px; height: 28px; border-radius: 8px; background: none; border: 1px solid var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; flex-shrink: 0; }
   .game-play:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-  /* GAME VIEWER */
-  .game-viewer {
-    position: fixed; inset: 76px 0 0 0; background: #000; z-index: 300;
-    display: none; flex-direction: column;
-  }
+  .game-viewer { position: fixed; inset: 76px 0 0 0; background: #000; z-index: 300; display: none; flex-direction: column; }
   .game-viewer.open { display: flex; }
-  .game-viewer-bar {
-    height: 40px; background: var(--surface); border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; padding: 0 12px; gap: 10px; flex-shrink: 0;
-  }
+  .game-viewer-bar { height: 40px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 10px; flex-shrink: 0; }
   .game-viewer-title { font-size: 13px; font-weight: 500; flex: 1; }
   .game-viewer iframe { flex: 1; border: none; width: 100%; }
-  .viewer-btn {
-    height: 26px; padding: 0 10px; background: var(--pill-bg); border: 1px solid var(--border);
-    border-radius: 6px; color: var(--muted); font-size: 11px; cursor: pointer;
-    transition: all 0.15s; font-family: 'DM Sans', sans-serif;
-  }
+  .viewer-btn { height: 26px; padding: 0 10px; background: var(--pill-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 11px; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
   .viewer-btn:hover { color: var(--text); background: var(--pill-hover); }
-
-  .footer {
-    position: fixed; bottom: 12px; left: 0; right: 0;
-    text-align: center; font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.05em;
-    pointer-events: none;
-  }
+  .footer { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 10px; color: rgba(255,255,255,0.2); letter-spacing: 0.05em; pointer-events: none; }
   .footer.hidden { opacity: 0; }
-
-  /* loading indicator */
-  .loading-bar {
-    position: fixed; top: 76px; left: 0; right: 0; height: 2px;
-    background: rgba(255,255,255,0.1); z-index: 400; display: none;
-  }
+  .loading-bar { position: fixed; top: 76px; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.1); z-index: 400; display: none; }
   .loading-bar.active { display: block; }
-  .loading-bar::after {
-    content: ''; display: block; height: 100%; width: 0;
-    background: #fff; animation: load 1.5s ease-out forwards;
-  }
+  .loading-bar::after { content: ''; display: block; height: 100%; width: 0; background: #fff; animation: load 1.5s ease-out forwards; }
   @keyframes load { from { width: 0; } to { width: 85%; } }
 </style>
 </head>
 <body>
 
-<!-- LOADING BAR -->
 <div class="loading-bar" id="loadingBar"></div>
 
-<!-- TOP BAR -->
 <div class="topbar">
-  <button class="nav-btn" title="Back" onclick="historyBack()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-  </button>
-  <button class="nav-btn" title="Forward" onclick="historyForward()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-  </button>
-  <button class="nav-btn" title="Reload" onclick="reloadProxy()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-  </button>
-  <button class="nav-btn" title="Home" onclick="goHome()">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-  </button>
+  <button class="nav-btn" onclick="historyBack()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="nav-btn" onclick="historyForward()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="nav-btn" onclick="reloadProxy()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+  <button class="nav-btn" onclick="goHome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
   <div class="url-bar" onclick="this.querySelector('input').focus()">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Search or type a URL" id="urlInput" onkeydown="handleUrlBar(event)">
@@ -254,7 +162,6 @@
   <span class="tab-label" id="topbarClock"></span>
 </div>
 
-<!-- TABS -->
 <div class="tabs">
   <div class="tab active" id="mainTab">
     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -263,7 +170,6 @@
   <button class="tab-add">+</button>
 </div>
 
-<!-- HOME -->
 <main id="homePage">
   <div class="wordmark">Seam.1<span></span></div>
   <div class="search-wrap">
@@ -279,33 +185,23 @@
   </div>
   <div class="shortcuts">
     <div class="shortcut" onclick="navigate('https://www.youtube.com')">
-      <div class="sc-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-      </div>
+      <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
       <span>Movies</span>
     </div>
     <div class="shortcut" onclick="navigate('https://open.spotify.com')">
-      <div class="sc-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      </div>
+      <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
       <span>Music</span>
     </div>
     <div class="shortcut" onclick="openGamesPanel()">
-      <div class="sc-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 12h2m-1-1v2"/><circle cx="15.5" cy="11.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".5" fill="currentColor"/></svg>
-      </div>
+      <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 12h2m-1-1v2"/><circle cx="15.5" cy="11.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".5" fill="currentColor"/></svg></div>
       <span>Games</span>
     </div>
     <div class="shortcut" onclick="navigate('https://claude.ai')">
-      <div class="sc-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
-      </div>
+      <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></div>
       <span>AI</span>
     </div>
     <div class="shortcut" onclick="openAddPanel()">
-      <div class="sc-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </div>
+      <div class="sc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
       <span>Add</span>
     </div>
   </div>
@@ -313,15 +209,12 @@
 
 <div class="footer" id="footer">Made by N8 / LeBron Jahmis</div>
 
-<!-- PROXY IFRAME -->
 <div class="proxy-viewer" id="proxyViewer">
   <iframe id="proxyFrame" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
 </div>
 
-<!-- PANEL OVERLAY -->
 <div class="panel-overlay" id="panelOverlay" onclick="closeGamesPanel()"></div>
 
-<!-- GAMES PANEL -->
 <div class="games-panel" id="gamesPanel">
   <div class="panel-header">
     <h2>Games</h2>
@@ -333,7 +226,6 @@
   <div class="games-list" id="gamesList"></div>
 </div>
 
-<!-- GAME VIEWER -->
 <div class="game-viewer" id="gameViewer">
   <div class="game-viewer-bar">
     <button class="viewer-btn" onclick="closeGameViewer()">← Back</button>
@@ -345,7 +237,6 @@
 </div>
 
 <script>
-// ── CLOCK ──
 function updateClock() {
   const now = new Date();
   const h = now.getHours().toString().padStart(2,'0');
@@ -356,51 +247,32 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// ── PROXY STATE ──
-let proxyHistory = [];
-let proxyIndex = -1;
-let currentUrl = '';
+let proxyHistory = [], proxyIndex = -1, currentUrl = '';
+const isDeployed = window.location.protocol === 'https:' && !['localhost','127.0.0.1'].includes(window.location.hostname) && window.location.protocol !== 'file:';
 
-function proxyUrl(url) {
-  return `/api/proxy?url=${encodeURIComponent(url)}`;
-}
+function proxyUrl(url) { return `/api/proxy?url=${encodeURIComponent(url)}`; }
 
 function navigate(url) {
   if (!url.startsWith('http')) url = 'https://' + url;
   currentUrl = url;
-
-  // push history
   proxyHistory = proxyHistory.slice(0, proxyIndex + 1);
   proxyHistory.push(url);
   proxyIndex++;
-
-  showProxy(url);
+  if (isDeployed) showProxy(url);
+  else window.open(url, '_blank');
 }
 
 function showProxy(url) {
   const frame = document.getElementById('proxyFrame');
-  const viewer = document.getElementById('proxyViewer');
-  const home = document.getElementById('homePage');
-  const footer = document.getElementById('footer');
   const lb = document.getElementById('loadingBar');
-
-  // loading animation
-  lb.classList.remove('active');
-  void lb.offsetWidth;
-  lb.classList.add('active');
-
+  lb.classList.remove('active'); void lb.offsetWidth; lb.classList.add('active');
   frame.src = proxyUrl(url);
-  viewer.classList.add('open');
-  home.classList.add('hidden');
-  footer.classList.add('hidden');
-
-  // update url bar & tab
+  document.getElementById('proxyViewer').classList.add('open');
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('footer').classList.add('hidden');
   document.getElementById('urlInput').value = url;
-  setTabTitle(new URL(url).hostname);
-
-  frame.onload = () => {
-    lb.classList.remove('active');
-  };
+  try { setTabTitle(new URL(url).hostname); } catch { setTabTitle(url); }
+  frame.onload = () => lb.classList.remove('active');
 }
 
 function goHome() {
@@ -412,105 +284,70 @@ function goHome() {
   setTabTitle('New Tab', true);
 }
 
-function historyBack() {
-  if (proxyIndex > 0) { proxyIndex--; showProxy(proxyHistory[proxyIndex]); }
-  else goHome();
-}
-function historyForward() {
-  if (proxyIndex < proxyHistory.length - 1) { proxyIndex++; showProxy(proxyHistory[proxyIndex]); }
-}
-function reloadProxy() {
-  if (currentUrl) showProxy(currentUrl);
-}
+function historyBack() { if (proxyIndex > 0) { proxyIndex--; showProxy(proxyHistory[proxyIndex]); } else goHome(); }
+function historyForward() { if (proxyIndex < proxyHistory.length - 1) { proxyIndex++; showProxy(proxyHistory[proxyIndex]); } }
+function reloadProxy() { if (currentUrl) showProxy(currentUrl); }
 
 function setTabTitle(title, isHome = false) {
-  const tab = document.getElementById('mainTab');
   const icon = isHome
     ? `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`
     : `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>`;
-  tab.innerHTML = `${icon} ${title}`;
+  document.getElementById('mainTab').innerHTML = `${icon} ${title}`;
 }
 
-// ── URL BAR ──
 function handleUrlBar(e) {
   if (e.key !== 'Enter') return;
   const val = document.getElementById('urlInput').value.trim();
   if (!val) return;
-
-  // if it looks like a URL, proxy it; otherwise search
   const isUrl = /^https?:\/\//.test(val) || (/^[\w-]+\.[\w.-]/.test(val) && !val.includes(' '));
   if (isUrl) navigate(val);
-  else {
-    const engine = document.getElementById('engineSelect').value;
-    navigate(engine + encodeURIComponent(val));
-  }
+  else navigate(document.getElementById('engineSelect').value + encodeURIComponent(val));
 }
 
-// ── HOME SEARCH ──
 function handleSearch(e) {
   if (e.key !== 'Enter') return;
   const q = document.getElementById('mainSearch').value.trim();
   if (!q) return;
   const isUrl = /^https?:\/\//.test(q) || (/^[\w-]+\.[\w.-]/.test(q) && !q.includes(' '));
   if (isUrl) navigate(q);
-  else {
-    const engine = document.getElementById('engineSelect').value;
-    navigate(engine + encodeURIComponent(q));
-  }
+  else navigate(document.getElementById('engineSelect').value + encodeURIComponent(q));
 }
 
-// listen for in-page navigation messages from proxied pages
-window.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'navigate') navigate(e.data.url);
-});
+window.addEventListener('message', (e) => { if (e.data?.type === 'navigate') navigate(e.data.url); });
 
-// ── CLOAK ──
 const cloakTitles = ['Google', 'Canvas', 'Classroom', 'Microsoft Teams', 'Khan Academy'];
 let cloaked = false;
-function toggleCloak() {
-  cloaked = !cloaked;
-  document.title = cloaked ? cloakTitles[Math.floor(Math.random() * cloakTitles.length)] : 'Seam.1';
-}
+function toggleCloak() { cloaked = !cloaked; document.title = cloaked ? cloakTitles[Math.floor(Math.random()*cloakTitles.length)] : 'Seam.1'; }
+function openHelp() { alert('Seam.1\n\n• Type any URL or search in the address bar + Enter\n• Click Games to browse the game library\n• Cloak randomizes your tab title'); }
+function toggleConfig() { alert('Config coming soon!'); }
+function openAddPanel() { alert('Add shortcut coming soon!'); }
 
-function openHelp() {
-  alert('Seam.1 Proxy\n\n• Type any URL or search term in the address bar\n• Press Enter to browse through the proxy\n• Click Games to open the game launcher\n• Cloak changes your tab title\n• Back/Forward navigate proxy history');
-}
-
-function toggleConfig() { alert('Config panel coming soon!'); }
-function openAddPanel() { alert('Add shortcut — coming soon!'); }
-
-// ── GAMES ──
 const games = [
-  { id: 'blockblast',  name: 'Block Blast',            emoji: '🟦', tag: 'Puzzle',    file: 'clblockblastv2.html' },
-  { id: 'eaglercraft', name: 'Eaglercraft (Minecraft)', emoji: '⛏️', tag: 'Adventure', file: 'clEaglercraftL_19_v0_7_0_Offline_Signed.html' },
-  { id: 'granny',      name: 'Granny',                 emoji: '👵', tag: 'Horror',    file: 'clgrannyy.html' },
-  { id: 'bobrobber',   name: 'Bob the Robber 2',       emoji: '🦹', tag: 'Stealth',   file: 'clbobtherobber2.html' },
-  { id: 'bitlife',     name: 'BitLife',                emoji: '🧬', tag: 'Simulator', file: 'clbitlife.html' },
-  { id: 'badpiggies',  name: 'Bad Piggies',            emoji: '🐷', tag: 'Puzzle',    file: 'clbadpiggieslatest.html' },
-  { id: 'angrybirds',  name: 'Angry Birds',            emoji: '🐦', tag: 'Arcade',    file: 'clangrybirds.html' },
-  { id: 'amongus',     name: 'Among Us',               emoji: '🚀', tag: 'Social',    file: 'clamongus.html' },
-  { id: 'baldi',       name: "Baldi's Basics",         emoji: '📏', tag: 'Horror',    file: 'clbaldisbasics.html' },
-  { id: 'fnaf',        name: "Five Nights at Freddy's",emoji: '🐻', tag: 'Horror',    file: 'clFNAF.html' },
-  { id: 'drivemad',    name: 'Drive Mad',              emoji: '🚗', tag: 'Racing',    file: 'cldrivemady.html' },
-  { id: 'retrobowl',   name: 'Retro Bowl',             emoji: '🏈', tag: 'Sports',    file: 'clretrobowl.html' },
-  { id: 'epsteins',    name: "Five Nights at Epstein's",emoji: '🌙', tag: 'Horror',   file: 'clfivenightsatepsteins__1_.html' },
+  { name: 'Block Blast',             emoji: '🟦', tag: 'Puzzle',    file: 'clblockblastv2.html' },
+  { name: 'Eaglercraft (Minecraft)', emoji: '⛏️', tag: 'Adventure', file: 'clEaglercraftL_19_v0_7_0_Offline_Signed.html' },
+  { name: 'Granny',                  emoji: '👵', tag: 'Horror',    file: 'clgrannyy.html' },
+  { name: 'Bob the Robber 2',        emoji: '🦹', tag: 'Stealth',   file: 'clbobtherobber2.html' },
+  { name: 'BitLife',                 emoji: '🧬', tag: 'Simulator', file: 'clbitlife.html' },
+  { name: 'Bad Piggies',             emoji: '🐷', tag: 'Puzzle',    file: 'clbadpiggieslatest.html' },
+  { name: 'Angry Birds',             emoji: '🐦', tag: 'Arcade',    file: 'clangrybirds.html' },
+  { name: 'Among Us',                emoji: '🚀', tag: 'Social',    file: 'clamongus.html' },
+  { name: "Baldi's Basics",          emoji: '📏', tag: 'Horror',    file: 'clbaldisbasics.html' },
+  { name: "Five Nights at Freddy's", emoji: '🐻', tag: 'Horror',    file: 'clFNAF.html' },
+  { name: 'Drive Mad',               emoji: '🚗', tag: 'Racing',    file: 'cldrivemady.html' },
+  { name: 'Retro Bowl',              emoji: '🏈', tag: 'Sports',    file: 'clretrobowl.html' },
+  { name: "Five Nights at Epstein's",emoji: '🌙', tag: 'Horror',    file: 'clfivenightsatepsteins (1).html' },
 ];
 
 function renderGames(list) {
-  const container = document.getElementById('gamesList');
-  container.innerHTML = '';
+  const c = document.getElementById('gamesList');
+  c.innerHTML = '';
   list.forEach(g => {
     const el = document.createElement('div');
     el.className = 'game-item';
-    el.innerHTML = `
-      <div class="game-icon">${g.emoji}</div>
-      <div class="game-info"><h3>${g.name}</h3><p>${g.tag}</p></div>
-      <button class="game-play" title="Play">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      </button>`;
+    el.innerHTML = `<div class="game-icon">${g.emoji}</div><div class="game-info"><h3>${g.name}</h3><p>${g.tag}</p></div><button class="game-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>`;
     el.querySelector('.game-play').onclick = (e) => { e.stopPropagation(); launchGame(g.name, g.file); };
     el.onclick = () => launchGame(g.name, g.file);
-    container.appendChild(el);
+    c.appendChild(el);
   });
 }
 
@@ -532,12 +369,10 @@ function closeGamesPanel() {
 
 function launchGame(name, file) {
   closeGamesPanel();
-  const viewer = document.getElementById('gameViewer');
   document.getElementById('viewerTitle').textContent = name;
   document.getElementById('gameFrame').src = file;
-  viewer.classList.add('open');
-  document.getElementById('mainTab').innerHTML = `
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> ${name}`;
+  document.getElementById('gameViewer').classList.add('open');
+  document.getElementById('mainTab').innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> ${name}`;
 }
 
 function closeGameViewer() {
