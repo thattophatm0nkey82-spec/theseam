@@ -1,1 +1,75 @@
+export default async function handler(req, res) {
+  const { url } = req.query;
 
+  if (!url) {
+    return res.status(400).json({ error: 'Missing url parameter' });
+  }
+
+  let target;
+  try {
+    target = decodeURIComponent(url);
+    if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
+    new URL(target); // validate
+  } catch {
+    return res.status(400).json({ error: 'Invalid URL' });
+  }
+
+  // Block obvious bad stuff
+  const blocked = ['localhost', '127.0.0.1', '0.0.0.0', '::1'];
+  const hostname = new URL(target).hostname;
+  if (blocked.some(b => hostname.includes(b))) {
+    return res.status(403).json({ error: 'Blocked' });
+  }
+
+  try {
+    const response = await fetch(target, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36',
+        'Accept': req.headers['accept'] || '*/*',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Accept-Encoding': 'identity',
+      },
+      redirect: 'follow',
+    });
+
+    const contentType = response.headers.get('content-type') || 'text/html';
+    let body = await response.arrayBuffer();
+
+    // Rewrite HTML to fix relative URLs and strip frame-busting
+    if (contentType.includes('text/html')) {
+      let html = new TextDecoder().decode(body);
+      const base = new URL(target);
+
+      // Remove X-Frame-Options meta equivalents and CSP frame-ancestors
+      html = html.replace(/<meta[^>]+http-equiv=["']?x-frame-options["']?[^>]*>/gi, '');
+      html = html.replace(/<meta[^>]+content=["'][^"']*frame-ancestors[^"']*["'][^>]*>/gi, '');
+
+      // Inject base tag so relative URLs resolve correctly
+      html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${base.origin}${base.pathname}">`);
+
+      // Rewrite links and src to go through our proxy
+      // For absolute URLs pointing elsewhere
+      const proxyBase = `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers['host']}/proxy?url=`;
+      html = html.replace(/\b(href|src|action)=["'](https?:\/\/[^"']+)["']/gi, (match, attr, absUrl) => {
+        if (absUrl.startsWith('data:')) return match;
+        return `${attr}="${proxyBase}${encodeURIComponent(absUrl)}"`;
+      });
+
+      body = new TextEncoder().encode(html).buffer;
+    }
+
+    // Remove headers that would block iframe embedding
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.removeHeader('X-Frame-Options');
+    res.removeHeader('Content-Security-Policy');
+    res.status(response.status).send(Buffer.from(body));
+
+  } catch (err) {
+    res.status(502).json({ error: 'Proxy error', detail: err.message });
+  }
+}
+
+export const config = {
+  api: { responseLimit: '8mb', bodyParser: false },
+};
